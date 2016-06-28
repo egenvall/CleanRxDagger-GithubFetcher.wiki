@@ -1,4 +1,3 @@
-![Project Structure](http://i.imgur.com/zwTDGSZ.png)
 
 We will make use of the Clean Architecture with MVP for the Views and Repository pattern for Network.
 Great example with sample code can be found [here](http://macoscope.com/blog/model-view-presenter-architecture-in-android-applications/)
