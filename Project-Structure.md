@@ -2,6 +2,8 @@
 We will make use of the Clean Architecture with MVP for the Views and Repository pattern for Network.
 Great example with sample code can be found [here](http://macoscope.com/blog/model-view-presenter-architecture-in-android-applications/)
 
+![img](http://i.imgur.com/2oTnuVE.png)
+
 The separation of our packages looks like this:
 
 **ui:** Activities and Fragments
