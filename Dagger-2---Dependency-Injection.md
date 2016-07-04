@@ -13,6 +13,7 @@ This means we will have a **RestDataSource** that we use to make requests, a **R
 
 In the **Module** we answer point 1 and 2 in our list. What do I want to inject, and how do I create it.
 We start out by creating our GitHubApiModule class with the `@Module` annotation.
+Edit: Actually the Component answers what to inject, but we can still use the thought to come up with the objects for the module
 `@Module
 public class GitHubModule{
 }`
@@ -157,15 +158,13 @@ and we want to be able inject into our Application and our Fragment
     )
     public interface GitHubComponent {
 
-
+        //WHERE do we want to inject?
         void inject(GitHubApplication gitHubApplication);
-
         void inject(RepositoryFragment repositoryFragment);
 
+        //WHAT do we want to inject? We need to expose our objects from the module
         GetUserRepositoriesUsecase getUserRepositoriesUsecase();
-
         GitHubApplication application();
-
         Repository repository();
 
 
