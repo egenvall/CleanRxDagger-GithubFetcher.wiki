@@ -87,7 +87,7 @@ We now have the base to create the rest of our objects that we need to successfu
     }
 
 
-Notice how these objects takes other objects we `@Provides`like the GitHubApiService and Repository, by dealing with this through **DI** we are now assured that every time we use a **GetUserRepositoriesUsecase**, Dagger2 will try to sort the parameters and generate them if needed. 
+Notice how these objects takes other objects we `@Provides`like the GitHubApiService and Repository, by dealing with this through **DI** we are now assured that every time we use a **GetUserRepositoriesUsecase** for example, Dagger2 will try to provide the parameters through already injected objects, or create new objects.
 
 As a result you **won't** have to `GetUserRepositoresUsecase usecase = new GetUserRepositoriesUsecase(getRepository)`
 
@@ -171,7 +171,7 @@ and we want to be able inject into our Application and our Fragment
     }
 
 We can name these anything, like `Repository thisIsRepositroyy()` if we want, but let's keep it clean.
-The application provides an instance of the application should we need it at some point.
+The `Application application()` provides an instance of the application should we need it at some point.
 
 ***
 ###Field Injection VS Constructor Injection
