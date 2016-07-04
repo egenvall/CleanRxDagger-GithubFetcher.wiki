@@ -66,6 +66,6 @@ Next, we need to `@Provides`our retrofit and decide how it shall be created, let
     }
 
 
-The first three lines within our method creates our interceptor that we use to log all the requests made to the service for easy debug. We then continue to implement our ´provideRetrofit()' by answering question 2 from earlier, how it shall be created.
+The first three lines within our method creates our interceptor that we use to log all the requests made to the service for easy debug. We then continue to implement our `provideRetrofit()` by answering question 2 from earlier, how it shall be created which I think explains itself in this case. We simply tell the retrofit builder to add a baseurl, the OkHttpClient with interceptor we just created and adding our Gson converter and RxJava Adapter and return the instance of retrofit.
 
 
