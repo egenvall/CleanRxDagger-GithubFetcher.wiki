@@ -1,4 +1,4 @@
-### Depdendency Injection
+### Dependency Injection
 
 In our case, we stand with one **Component**, one **Module** and one **Scope**, which we really could have been left out for the purpose of this demo. Lets focus on our **Component** and **Module**
 
@@ -31,7 +31,8 @@ Finally we need a Usecase according to the Clean / MVP Architectural pattern, so
 **Activity** ->**Fragment**  ->_[presenter.getX()]_ **Presenter**  ->_[usecase.execute()]_ **Usecase**  ->_[repository.getX()]_ **Repository**  ->_[service.getX()]_ **REST Service** 
 
 We will go through this more in detail later with RxJava.
-
+***
+###The Module
 
 In Dagger2, we annotate the objects we want to provide with `@Provides` and generally name the method `provideSomething()`
 
@@ -67,5 +68,115 @@ Next, we need to `@Provides`our retrofit and decide how it shall be created, let
 
 
 The first three lines within our method creates our interceptor that we use to log all the requests made to the service for easy debug. We then continue to implement our `provideRetrofit()` by answering question 2 from earlier, how it shall be created which I think explains itself in this case. We simply tell the retrofit builder to add a baseurl, the OkHttpClient with interceptor we just created and adding our Gson converter and RxJava Adapter and return the instance of retrofit.
+
+
+**Exciting Times!**
+
+We now have the base to create the rest of our objects that we need to successfully implement our application, namely:
+
+    @Provides @Singleton
+    public Repository provideRestDataSource(GitHubApiService service){
+        return new RestDataSource(service);
+    }
+
+
+    @Provides
+    GetUserRepositoriesUsecase provideGetUserRepositoriesUsecase (Repository repository) {
+        return new GetUserRepositoriesUsecase(repository);
+    }
+
+
+Notice how these objects takes other objects we `@Provides`like the GitHubApiService and Repository, by dealing with this through **DI** we are now assured that every time we use a **GetUserRepositoriesUsecase**, Dagger2 will try to sort the parameters and generate them if needed. 
+
+As a result you **won't** have to `GetUserRepositoresUsecase usecase = new GetUserRepositoriesUsecase(getRepository)`
+
+but rather it will look like
+
+    GetUserRepositoresUsecase usecase
+
+which preferably will be injected through a constructor where it will be used.
+
+
+    @Inject
+    public RepositoryPresenter(GetUserRepositoriesUsecase repositoryUsecase) {
+        this.getUserRepositoriesUsecase = repositoryUsecase;
+    }
+
+
+***
+### The Component
+
+In the **Component** we answer question three in our list: Where do I want to inject my objects?
+The component is an interface that decides where we can inject, and we also need to "display" what we can inject from our **Module**
+
+    @Singleton
+    @Component(
+            modules = {
+                    GitHubModule.class
+            }
+    )
+
+We annotate our Component Interface with `@Component` and eventually a Scope, `@Singleton`in our case.
+We need to specify what **modules** this component will inject from, basically you will get access to inject the objects that you have created in the modules that you type here, you can combine them like
+
+    modules = {Module1.class, Module2.class, ...}
+
+A component can also have a **dependency** on another component which looks like
+
+     @Component(dependencies = {ExComponent.class}, modules = {Module1.class, Module2.class}
+
+This tells Dagger that whatever you are about to inject depends on objects that are created by modules in the other component, and we need them. Don't quote me on this as I'm still learning, but thats how I would explain it in a simple way, there are tons of good reads about it.
+
+Our Component now looks like this:
+
+    @Singleton
+    @Component(
+           modules = {
+                    GitHubModule.class
+           }
+    )
+    public interface GitHubComponent {
+    }
+
+and we now need to answer question 3, what do we inject and where?
+
+We already know what we want to inject from the Module, namely a 
+
+    Repository
+
+    GetUserRepositoriesUseCase
+
+and we want to be able inject into our Application and our Fragment
+
+
+    @Singleton
+    @Component(
+        modules = {
+                GitHubModule.class
+        }
+    )
+    public interface GitHubComponent {
+
+
+        void inject(GitHubApplication gitHubApplication);
+
+        void inject(RepositoryFragment repositoryFragment);
+
+        GetUserRepositoriesUsecase getUserRepositoriesUsecase();
+
+        GitHubApplication application();
+
+        Repository repository();
+
+
+    }
+
+We can name these anything, like `Repository thisIsRepositroyy()` if we want, but let's keep it clean.
+The application provides an instance of the application should we need it at some point.
+
+
+
+
+
 
 
