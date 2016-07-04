@@ -173,6 +173,11 @@ and we want to be able inject into our Application and our Fragment
 We can name these anything, like `Repository thisIsRepositroyy()` if we want, but let's keep it clean.
 The application provides an instance of the application should we need it at some point.
 
+***
+###Field Injection VS Constructor Injection
+
+Coming soon :)
+
 
 
 
